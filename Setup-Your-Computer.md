@@ -28,6 +28,24 @@ You'll need the following tools installed to run applications locally:
    > 
    > Eventually, all scripts will be moved to use `docker compose` instead of `docker-compose`
 
+## One Time Setup
+
+### GitHub Packages
+
+I use GitHub packages to publish some utility libraries for the website and web extension. To install these extensions, [even though they're public](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-npm-registry#authenticating-with-a-personal-access-token), you need to setup a PAT as your access token for the `@anime-skip` package namespace.
+
+Generating a PAT from <https://github.com/settings/tokens> with the `read:packages` scope. Make sure the expiration is set to what you want, I set these harmless tokens to `No expiration`
+
+Add it to your ~/.npmrc file:
+
+```
+//npm.pkg.github.com/:_authToken=your_pat_here
+```
+
+> If you don't want to add it to your `~/.npmrc` file, github lists a few other alternatives: 
+> 
+> <https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-npm-registry#authenticating-with-a-personal-access-token>
+
 ## OS Specific Configuration
 
 ### Linux
