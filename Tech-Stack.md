@@ -3,7 +3,7 @@
 - [Vue V3](https://v3.vuejs.org/) for the UI
 - [Vue's `provide`/`inject`](https://v3.vuejs.org/guide/composition-api-provide-inject.html#scenario-background) for state management
 - [TailwindCSS](https://tailwindcss.com/)
-- [Vite](https://vitejs.dev/) for building and packaging the extension
+- [Vite](https://vitejs.dev/) + [`vite-plugin-web-extension`](https://www.npmjs.com/package/vite-plugin-web-extension) for building and packaging the extension
 
 ### Website
 
