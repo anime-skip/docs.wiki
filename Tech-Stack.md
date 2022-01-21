@@ -1,4 +1,4 @@
-### [Anime Skip Player](https://github.com/anime-skip/web-extension)
+### [Anime Skip Player](https://github.com/anime-skip/player/tree/main/packages/web-extension)
 
 - [Vue V3](https://v3.vuejs.org/) for the UI
 - [Vue's `provide`/`inject`](https://v3.vuejs.org/guide/composition-api-provide-inject.html#scenario-background) for state management
