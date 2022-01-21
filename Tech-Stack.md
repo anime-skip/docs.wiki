@@ -19,4 +19,5 @@
 - [Gqlgen](https://gqlgen.com/) for generating boilerplate GraphQL code
 - [Docker](https://www.docker.com/) as the runtime environment
 - [Heroku](https://www.heroku.com/home) is where everything is deployed
+- [AWS](https://aws.amazon.com/) as a CDN for lots of static files
 
