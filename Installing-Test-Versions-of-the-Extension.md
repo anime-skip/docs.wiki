@@ -9,17 +9,21 @@ You don't have to uninstall the real version of the extension you installed from
 ## Chrome
 
 1. Download the `chrome-prod.zip` file
-2. Go to `chrome://extensions` in your browser
-3. Turn developer mode on by toggling the switch in the top right corner
-4. Drag and drop the zip file into the window
+1. Go to `chrome://extensions` in your browser
+1. Disable the real version by toggling the switch off under the extension name
+1. Turn developer mode on by toggling the switch on in the top right corner
+1. Drag and drop the zip file into the window
+1. Done!
 
-> On Chrome, installed test versions remain installed until you remove them.
+> On Chrome, the installed test versions remain installed until you remove them.
 
 ## Firefox
 
-1. Download the `chrome-prod.zip` file
-2. Go to `chrome://extensions` in your browser
-3. Turn developer mode on by toggling the switch in the top right corner
-4. Drag and drop the zip file into the window
+1. Download the `firefox-prod.zip` file
+1. Go to `about:addons` in your browser, and click on extensions
+1. Disable the real version by toggling the switch off to the right of the extension name
+1. Go to `about:debugging#/runtime/this-firefox` in your browser
+1. Click "Load Temporary Add-on" and select the downloaded `firefox-prod.zip` file
+1. Done!
 
 > On Firefox, installed test versions only remain installed until you close out of Firefox. Then you have to re-enable the real version of the extension next time you open Firefox
