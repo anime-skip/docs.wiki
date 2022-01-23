@@ -1,6 +1,6 @@
 It's super simple to install test versions of the extension.
 
-You don't have to uninstall the real version of the extension you installed from the Chrome Web Store or Firefox Add-on Store, :warning:  **BUT YOU NEED TO DISABLE THE REAL VERSION FIRST** :warning:.
+You don't have to uninstall the real version of the extension you installed from the Chrome Web Store or Firefox Add-on Store, :warning:  **BUT YOU NEED TO DISABLE IT FIRST** :warning:.
 
 > :warning: If you watch an episode with two versions of the extension enabled, whichever version loads it's player faster than the other is shown. The slower version will skip loading the player because there already is one loaded.
 >
