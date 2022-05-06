@@ -18,7 +18,7 @@ Example PRs:
 
 We're going to create a streaming service for `example.com`
 
-### X. Create new service folder
+### 1. Create new service folder
 
 We need to create the required content script files for injecting the player into `example.com`. We'll talk more about each file as we implement them.
 
@@ -31,7 +31,7 @@ touch player.ts
 touch player-overrides.scss
 ```
 
-### X. Add types
+### 2. Add types
 
 Since the project is typescript, we need to add a few existing types to ensure all service specific code continues working.
 
@@ -40,7 +40,7 @@ Inside `player/packages/web-extension/src/@types/types.d.ts`:
 - Append `"example"` to the `Service` union
 - Append `"Example"` to the `ServiceDisplayName` union
 
-### X. Implement `parent.ts`
+### 3. Implement `parent.ts`
 
 This file will run in the root frame (top level HTML) of the website. All it does is listen to messages from the video player, but that is all abstracted away from this file using the `setupParent` method.
 
@@ -73,7 +73,7 @@ The second argument of `setupParent` allows you to override the default behavior
 
 Checkout the `setupParent` method for all possible overrides.
 
-### X. Implement `player.ts`
+### 4. Implement `player.ts`
 
 This file is injected to the root frame OR an iframe, whichever contains the `video` element playing the video. It is responsible for returning the player's global config for this service. Like `parent.ts`, most of the logic is abstracted away from this file via the `setupPlayerConfig` method.
 
@@ -94,7 +94,7 @@ export function initExamplePlayer() {
 
 > These are the minimal options for `setupPlayerConfig`. Checkout the inline JS docs for information about all the options.
 
-### X. Inject scripts
+### 5. Inject scripts
 
 The first step is to add the URLs we should inject the scripts at. In `player/packages/web-extension/src/common/utils/compile-time-constants.ts`, add two URL patterns:
 
@@ -127,7 +127,7 @@ This ensures the extension's action icon is activated (becomes colorful on Chrom
 
 > Eventually I'd like auto-generate this list based on the `ParentHosts`, accepting PRs ;)
 
-### X. Test it out
+### 6. Test it out
 
 Lets make sure everything is working!
 
@@ -163,6 +163,6 @@ You just need to add selectors that apply `display: none` to any element that is
 
 See other services for more complex examples.
 
-### X. Final details
+### 7. Final details
 
 That's it! The last things to do are try it out for a while. There are https://github.com/anime-skip/player/blob/main/packages/common/src/types/player-config.ts you can pass into `setupPlayerConfig` inside `player.ts` that will fix common issues. Make sure to check them out and see if you need to use any of them.
