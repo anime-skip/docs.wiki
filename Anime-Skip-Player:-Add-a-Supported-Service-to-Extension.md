@@ -2,9 +2,21 @@ This is a guide for how to add support for a streaming service to the extension.
 
 ## Caveots
 
+### Loading Timestamps
+
 For the player to automatically find timestamps for an episode, the show and episode name must be discoverable on the root frame (top level html) or the iframe the player is injected into. 
 
 You can still add support to websites without the show or episode name, just keep in mind that the player will not automatically find timestamps for the user.
+
+### Websites that block the dev tools
+
+Pirating websites like to block users from accessing the dev tools for some reason. It's something only sketchy websites do. But unfortunatly for us, that make them really hard to support.
+
+I've created another tool that is used to grab the enter DOM from a website so you don't have to open dev tools. It's a little harder to find what you're looking for than the DOM inspector, but it gets the job done.
+
+https://github.com/anime-skip/player/tree/main/packages/inspector
+
+> See the README inside that folder if you can't use dev tools on the service you're adding support for
 
 ## Examples
 
