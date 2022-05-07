@@ -26,6 +26,8 @@ Example PRs:
 
 - `zoro.to` - TODO
 
+> Don't be scared by the massive line diffs lol, we have tests setup for using the actual services' HTML, they're not shown in the PR by default
+
 ## Steps
 
 We're going to create a streaming service for `example.com`
