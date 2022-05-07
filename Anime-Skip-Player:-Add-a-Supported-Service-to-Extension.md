@@ -205,4 +205,4 @@ That's it! The last things to do are try it out for a while. There are https://g
 Otherwise, here's a checklist of things to check:
 
 - [ ] Anime Skip's keyboard shortcuts are used instead of the service's
-- [ ] Episode URLs are tracked properly - connect an episode and go to the next episode, it should not confuse which episode is which
+- [ ] Episode URLs are tracked properly - connect an episode and go to the next episode, it should not apply the first episode's details/timestamps to the second
