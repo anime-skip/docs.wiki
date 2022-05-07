@@ -206,3 +206,4 @@ Otherwise, here's a checklist of things to check:
 
 - [ ] Anime Skip's keyboard shortcuts are used instead of the service's
 - [ ] Episode URLs are tracked properly - connect an episode and go to the next episode, it should not apply the first episode's details/timestamps to the second
+- [ ] If the service is paid, what does support look like for user's who aren't paying?
