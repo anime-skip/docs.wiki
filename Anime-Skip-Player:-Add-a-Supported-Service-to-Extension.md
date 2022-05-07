@@ -106,9 +106,9 @@ export function initExamplePlayer() {
 
 > These are the minimal options for `setupPlayerConfig`. Checkout the inline JS docs for information about all the options.
 
-### 5. Inject scripts
+### 5. Define service URLs
 
-The first step is to add the URLs we should inject the scripts at. In `player/packages/web-extension/src/common/utils/compile-time-constants.ts`, add two URL patterns:
+We need to specify which URLs the player gets injected into. In `player/packages/web-extension/src/common/utils/compile-time-constants.ts`, add two URL patterns:
 
 ```ts
 export enum ParentHosts {
@@ -129,7 +129,7 @@ export enum PlayerHosts {
 
 > If you're familiar with chrome extensions, these enums are used at compile time to generate the `manifest.json`, so that's why we won't need to modify it
 
-If you included a subpath like we did, `/watch`, in the `ParentHost`, you'll also need to add the url pattern without the subdomain to the `PAGE_ACTION_MATCHES` array:
+If you included a path in the `ParentHost` like we did, `/watch`, you'll also need to add the URL pattern without the subdomain to the `PAGE_ACTION_MATCHES` array:
 
 ```
 export const PAGE_ACTION_MATCHES = ["https://example.com/*", ...];
@@ -139,7 +139,28 @@ This ensures the extension's action icon is activated (becomes colorful on Chrom
 
 > Eventually I'd like auto-generate this list based on the `ParentHosts`, accepting PRs ;)
 
-### 6. Test it out
+### 6. Inject scripts
+
+Next, we need to consume our `setupExamplePlayer` and `initExampleParent` methods. Now that we have URL matchers setup, go to:
+
+1. `packages/web-extension/src/content-scripts/parent.ts` and add our new parent to the `services` record:
+   ```ts
+   const services: Record<ParentHosts, () => void> = {
+     ...,
+     [ParentHosts.EXAMPLE]: initExampleParent,
+   };
+   ```
+1. `packages/web-extension/src/content-scripts/player.ts` and add our new player to the `services` record:
+   ```ts
+   const services: Record<ParentHosts, () => void> = {
+     ...,
+     [PlayerHosts.EXAMPLE]: setupExamplePlayer,
+   };
+   ```
+
+> Make sure you don't accidentally use `PlayerHosts` in `Parent.ts` or vise-versa
+
+### 7. Test it out
 
 Lets make sure everything is working!
 
@@ -154,7 +175,7 @@ This will start the extension in watch mode and open a browser. Go to the servic
 
 Now that we have the player injecting, you'll notice the old video player UI is still showing. That's what the `player-overrides.css` is for!
 
-### 7. Override player CSS
+### 8. Override player CSS
 
 You just need to add selectors that apply `display: none` to any element that is showing up that shouldn't be. We scope it inside `hide-for-anime-skip.<service-id>` so that they aren't applied when trying to access the existing player's settings (via the "Service settings" button).
 
@@ -175,6 +196,6 @@ You just need to add selectors that apply `display: none` to any element that is
 
 See other services for more complex examples.
 
-### 8. Final details
+### 9. Final details
 
 That's it! The last things to do are try it out for a while. There are https://github.com/anime-skip/player/blob/main/packages/common/src/types/player-config.ts you can pass into `setupPlayerConfig` inside `player.ts` that will fix common issues. Make sure to check them out and see if you need to use any of them.
