@@ -201,3 +201,8 @@ See other services for more complex examples.
 ### 9. Final details
 
 That's it! The last things to do are try it out for a while. There are https://github.com/anime-skip/player/blob/main/packages/common/src/types/player-config.ts you can pass into `setupPlayerConfig` inside `player.ts` that will fix common issues. Make sure to check them out and see if you need to use any of them.
+
+Otherwise, here's a checklist of things to check:
+
+- [ ] Anime Skip's keyboard shortcuts are used instead of the service's
+- [ ] Episode URLs are tracked properly - connect an episode and go to the next episode, it should not confuse which episode is which
