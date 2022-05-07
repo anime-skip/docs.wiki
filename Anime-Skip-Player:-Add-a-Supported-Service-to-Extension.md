@@ -154,7 +154,7 @@ This will start the extension in watch mode and open a browser. Go to the servic
 
 Now that we have the player injecting, you'll notice the old video player UI is still showing. That's what the `player-overrides.css` is for!
 
-### X. Override player CSS
+### 7. Override player CSS
 
 You just need to add selectors that apply `display: none` to any element that is showing up that shouldn't be. We scope it inside `hide-for-anime-skip.<service-id>` so that they aren't applied when trying to access the existing player's settings (via the "Service settings" button).
 
@@ -175,6 +175,6 @@ You just need to add selectors that apply `display: none` to any element that is
 
 See other services for more complex examples.
 
-### 7. Final details
+### 8. Final details
 
 That's it! The last things to do are try it out for a while. There are https://github.com/anime-skip/player/blob/main/packages/common/src/types/player-config.ts you can pass into `setupPlayerConfig` inside `player.ts` that will fix common issues. Make sure to check them out and see if you need to use any of them.
